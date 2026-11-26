@@ -55,16 +55,18 @@ The gap to all-4 *narrows* as training data shrinks. For FLAIR + T1ce the gap is
 5. **Evaluation.** Per-patient comparison grid, contour overlays, a 3D marching-cubes rendering of predicted vs ground-truth tumour, maximum-intensity projections, and per-patient Dice.
 6. **Modality ablation.** Seven input subsets, with results checkpointed to JSON after each run so a Kaggle timeout loses nothing.
 7. **Modality × training-size grid.** Four subsets × n ∈ {25, 50}, reusing the n = 100 runs.
-8. **Follow-up experiments (section 13).** These are inference-only checks on 50 further held-out patients:
-   - BraTS-region Dice (WT / TC / ET), HD95 and surface Dice, with empty-region cases handled correctly
-   - tumour volume error in mL
-   - Dice when one sequence is missing at test time, compared with models trained without it
-   - Dice under simulated patient motion
-   - model confidence vs accuracy
-   - STL mesh export of predicted and true tumours
-   - a check of which normalisation layer the network uses
+### Follow-up experiments: `notebooks/followup_experiments.ipynb`
 
-   *Results will be added here once the section has been run.*
+This notebook is self-contained, so on Kaggle you just click **Run All**. It retrains the all-4 model, plus FLAIR + T1ce and FLAIR + T1ce + T2, with the same recipe and seed as above. It then evaluates them on **50 further held-out patients** with:
+
+- BraTS-region Dice (WT / TC / ET), HD95 and surface Dice, with empty-region cases handled correctly
+- tumour volume error in mL
+- Dice when a sequence is missing at test time, compared with models trained without it
+- Dice under simulated patient motion
+- model confidence vs accuracy
+- STL mesh export of predicted and true tumours
+
+*Results will be added here once the notebook has been run.*
 
 | 3D rendering | Maximum-intensity projections |
 |---|---|
@@ -83,9 +85,9 @@ To run locally, use `pip install -r requirements.txt` and point `TAR_PATH` / `DA
 
 - **Small, fixed validation set.** Validation uses 10 patients, and they are the next 10 IDs in sorted order, not a random or stratified split. Differences of a few Dice points between subsets are within noise.
 - **Single seed.** Every number above comes from one training run. Repeating with 3 seeds and reporting mean ± std is the obvious next step.
-- **Per-label Dice, not the BraTS regions.** The tables above score the raw labels (necrotic core, edema, enhancing). The official BraTS metrics use nested regions: whole tumour, tumour core and enhancing tumour. Section 13 adds the region metrics. Even so, results at this resolution aren't comparable to challenge leaderboards.
+- **Per-label Dice, not the BraTS regions.** The tables above score the raw labels (necrotic core, edema, enhancing). The official BraTS metrics use nested regions: whole tumour, tumour core and enhancing tumour. The follow-up notebook adds the region metrics. Even so, results at this resolution aren't comparable to challenge leaderboards.
 - **Downsampled resolution.** Volumes are resized from 240 × 240 × 155 to 64 × 128 × 128 to fit the T4, and Dice is computed on that grid, not at native resolution.
-- **Empty-class handling.** In sections 5 and 7, when a class is absent from both prediction and ground truth, the Dice function returns 0 rather than excluding the case. This can pull down the necrotic-core average. Section 13 fixes this.
+- **Empty-class handling.** In sections 5 and 7, when a class is absent from both prediction and ground truth, the Dice function returns 0 rather than excluding the case. This can pull down the necrotic-core average. The follow-up notebook fixes this.
 - **No external baseline yet.** nnU-Net has not been trained on the same split, so there's no claim that this model is competitive. The contribution is the controlled comparison between input subsets, not the absolute numbers.
 
 Modality dropout on BraTS is well studied (HeMIS, Havaei et al. 2016; U-HVED, Dorent et al. 2019; ACN, Wang et al. 2021). This project doesn't propose a new method. It characterises the trade-off in a low-compute, low-data regime that matches what smaller research groups can actually run.
@@ -93,7 +95,7 @@ Modality dropout on BraTS is well studied (HeMIS, Havaei et al. 2016; U-HVED, Do
 ## Next steps
 
 - [ ] 3 seeds per configuration with error bars
-- [x] BraTS region metrics (WT / TC / ET), HD95 and surface Dice (section 13)
+- [x] BraTS region metrics (WT / TC / ET), HD95 and surface Dice (follow-up notebook)
 - [ ] nnU-Net baseline on the same split
 - [ ] Random or cross-validated split with a larger validation set
 - [ ] Evaluate on the official BraTS validation data
