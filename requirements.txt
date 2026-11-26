@@ -7,3 +7,5 @@ scikit-image
 opencv-python
 tqdm
 nibabel
+torchio
+trimesh
