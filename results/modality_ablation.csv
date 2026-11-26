@@ -1,0 +1,8 @@
+subset,modalities,n_channels,dice_core,dice_edema,dice_enhancing,dice_mean,pct_of_all4,train_min
+All-4,FLAIR+T1ce+T1+T2,4,0.400,0.663,0.669,0.578,100.0,17.2
+FLAIR+T1ce+T2,FLAIR+T1ce+T2,3,0.373,0.608,0.629,0.537,92.9,16.7
+FLAIR+T1ce,FLAIR+T1ce,2,0.360,0.604,0.618,0.527,91.2,16.4
+T1ce-only,T1ce,1,0.368,0.375,0.547,0.430,74.4,15.7
+T2-only,T2,1,0.223,0.485,0.284,0.331,57.3,15.7
+FLAIR-only,FLAIR,1,0.085,0.575,0.266,0.309,53.5,15.6
+T1-only,T1,1,0.136,0.335,0.280,0.251,43.4,15.1

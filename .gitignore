@@ -1,0 +1,11 @@
+# data and weights are not tracked
+brats_data/
+*.tar
+*.nii
+*.nii.gz
+*.pth
+*.pt
+ablation_results/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
